@@ -366,8 +366,9 @@ Optional arg DETAILS is passed to `diredp-y-or-n-files-p'."
          (files      (or ipf-files  diredp-last-copied-filenames)))
     (unless (stringp files)  (error "No copied file names"))
     (when ipf-files (setq files  (diredp-copy-as-kill-from-clipboard files)))
-    (setq files  (diredp-delete-if-not (lambda (file) (file-name-absolute-p file))
-                                       (split-string files diredp-filename-separator)))
+    (setq files (mapcar #'substring-no-properties
+                        (diredp-delete-if-not (lambda (file) (file-name-absolute-p file))
+                                              (split-string files diredp-filename-separator))))
     (unless files  (error "No copied *absolute* file names (Did you use `M-0 w'?)"))
     (if (and (not no-confirm-p)
              (diredp-y-or-n-files-p "Yank files whose names you copied? " files nil details))
@@ -406,8 +407,9 @@ Optional arg DETAILS is passed to `diredp-y-or-n-files-p'."
   (unless (file-directory-p dir) (error "Not a directory: `%s'" dir))
   (let ((files  diredp-last-copied-filenames))
     (unless (stringp files)  (error "No copied file names"))
-    (setq files  (diredp-delete-if-not (lambda (file) (file-name-absolute-p file))
-                                       (split-string files (regexp-quote diredp-filename-separator))))
+    (setq files (mapcar #'substring-no-properties
+                        (diredp-delete-if-not (lambda (file) (file-name-absolute-p file))
+                                              (split-string files diredp-filename-separator))))
     (unless files  (error "No copied (absolute* file names (Did you use `W'?)"))
     (if (and (not no-confirm-p)
              (diredp-y-or-n-files-p "MOVE files whose names you copied? " files nil details))
