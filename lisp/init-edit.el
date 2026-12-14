@@ -222,10 +222,6 @@
   (keymap-binds dired-mode-map
     ("r" . bufferfile-dired-do-rename)))
 
-;;; file info
-(global-bind-keys
- ("C-x x I" . file-info-show))
-
 ;;; rg
 (lazy-load-global-keys
  '(("M-s s" . rg-dwim)
