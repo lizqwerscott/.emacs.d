@@ -98,10 +98,10 @@
   (require 'lib-git)
   (advice-add 'magit-log-format-margin :filter-args #'+magit-log--abbreviate-author))
 
-(add-hook 'magit-mode-hook
-          #'(lambda ()
-              (magit-wip-mode t)
-              (magit-delta-mode t)))
+;; (add-hook 'magit-mode-hook
+;;           #'(lambda ()
+;;               (magit-wip-mode t)
+;;               (magit-delta-mode t)))
 
 (with-eval-after-load 'magit
   (require 'forge))
