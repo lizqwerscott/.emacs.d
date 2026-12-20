@@ -309,7 +309,8 @@ return (HOSTING-SITE OWNER REPO-NAME)。"
     (org-modern-indent :fetcher github :repo "jdtsmith/org-modern-indent")
     (org-count-words :fetcher github :repo "Elilif/org-count-words")
     org-rich-yank
-    htmlize))
+    htmlize
+    org-tidy))
 
 (defvar *package-write-install-list*
   '(nov

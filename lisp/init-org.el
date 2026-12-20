@@ -208,6 +208,9 @@ from FACE-NAME's parent face."
 (add-hook 'org-mode-hook
           #'org-modern-indent-mode 90)
 
+(add-hook 'org-mode-hook
+          #'org-tidy-mode)
+
 ;;; org rich yank
 (defun my-org-rich-yank-format-paste (language contents link)
   "Based on `org-rich-yank--format-paste-default'."
